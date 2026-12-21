@@ -3,22 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Website</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 700px;
-      margin: 4rem auto;
-      padding: 0 1.5rem;
-      line-height: 1.6;
-      background-color: #121212;
-      color: #e0e0e0;
-    }
-    a { color: #64b5f6; }
-  </style>
+  <title>My Portfolio & Blog</title>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>Hello, World!</h1>
-  <p>Welcome to my site hosted on GitHub Pages.</p>
+
+  <!-- Navigation Bar -->
+  <nav>
+    <a href="/#about">About</a>
+    <a href="/#blog">Blog</a>
+    <a href="/#portfolio">Portfolio</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+
+  <!-- About Section (paulkoutsivos.github.io/#about) -->
+  <section id="about">
+    <h1>About Me</h1>
+    <p>Hi, I'm...</p>
+    <div class="links">
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+
+  <!-- Blog Index Section -->
+  <section id="blog">
+    <h2>Blog</h2>
+    <div class="grid">
+      <a href="/blog/yyy-zzz/" class="card">
+        <span class="icon">📝</span>
+        <h3>My First Blog Post</h3>
+        <p>A short summary of what this entry is about.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Portfolio Index Section -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="grid">
+      <a href="/portfolio/project-one/" class="card">
+        <span class="icon">💻</span>
+        <h3>Project One</h3>
+        <p>Brief description of the project.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section (username.github.io/#contact) -->
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Feel free to reach out via email at <a href="mailto:you@example.com">you@example.com</a>.</p>
+  </section>
+
 </body>
 </html>
