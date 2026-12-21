@@ -26,7 +26,6 @@ body {
   padding: 0 1.5rem 5rem 1.5rem;
   background-color: var(--bg-color);
   color: var(--text-main);
-  /* Subtle Manim NumberPlane background grid */
   background-image: 
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
@@ -80,6 +79,7 @@ a:hover {
   border: 1px solid var(--border-color);
   background: radial-gradient(circle at center, #121722 0%, #0a0c10 100%);
   overflow: hidden;
+  cursor: pointer;
 }
 
 #manim-hero {
@@ -213,17 +213,3 @@ h2 span.section-num {
   color: var(--text-muted);
   line-height: 1.5;
 }
-
-/* Blog Article Styling */
-.article-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.article-date {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.82rem;
-  color: var(--manim-teal);
-}
-

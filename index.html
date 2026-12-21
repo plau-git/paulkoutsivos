@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Your Name — Mathematics & Notes</title>
-  <link rel="stylesheet" href="/style.css">
-  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Full KaTeX CDN links -->
   <link rel="stylesheet" href="https://jsdelivr.net">
   <script defer src="https://jsdelivr.net"></script>
   <script defer src="https://jsdelivr.net"
@@ -15,12 +15,12 @@
 
   <!-- Top Navigation -->
   <nav>
-    <a href="/" class="nav-title">Your Name</a>
+    <a href="#" class="nav-title">Your Name</a>
     <div class="nav-links">
-      <a href="/#about">About</a>
-      <a href="/#blog">Blog</a>
-      <a href="/#portfolio">Portfolio</a>
-      <a href="/#contact">Contact</a>
+      <a href="#about">About</a>
+      <a href="#blog">Blog</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
@@ -43,7 +43,7 @@
     <div class="links">
       <a href="https://github.com" target="_blank">GitHub &nearr;</a>
       <a href="https://linkedin.com" target="_blank">LinkedIn &nearr;</a>
-      <a href="/cv.pdf" target="_blank">CV / Resume &nearr;</a>
+      <a href="cv.pdf" target="_blank">CV / Resume &nearr;</a>
     </div>
   </section>
 
@@ -51,7 +51,7 @@
   <section id="blog">
     <h2><span class="section-num">&sect;2</span>Blog</h2>
     <div class="grid">
-      <a href="/blog/yyy-zzz/" class="card">
+      <a href="blog/yyy-zzz/" class="card">
         <div class="card-meta">
           <span>DEC 2026</span>
           <span>ANALYSIS</span>
@@ -66,12 +66,12 @@
   <section id="portfolio">
     <h2><span class="section-num">&sect;3</span>Portfolio</h2>
     <div class="grid">
-      <a href="/portfolio/project-one/" class="card portfolio-card">
+      <a href="portfolio/project-one/" class="card portfolio-card">
         <div class="card-meta">
           <span>PYTHON &middot; MANIM</span>
           <span>2026</span>
         </div>
-        <h3>Parametric Curves & Fourier Epicycles</h3>
+        <h3>Parametric Curves &amp; Fourier Epicycles</h3>
         <p>An interactive exploration of complex Fourier series and custom Manim scene shaders.</p>
       </a>
     </div>
@@ -102,8 +102,8 @@
 
       const w = rect.width;
       const h = rect.height;
-      const a = Math.floor(Math.random() * 3) + 2; // Frequency a
-      const b = a + 1;                             // Frequency b
+      const a = Math.floor(Math.random() * 3) + 2;
+      const b = a + 1;
       let t = 0;
       const maxT = Math.PI * 2;
       const points = [];
@@ -111,7 +111,6 @@
       function draw() {
         ctx.clearRect(0, 0, w, h);
 
-        // Draw faint coordinate axes
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -119,7 +118,6 @@
         ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
         ctx.stroke();
 
-        // Advance parametric curve
         if (t <= maxT) {
           for (let i = 0; i < 4; i++) {
             const x = w / 2 + Math.sin(a * t + Math.PI / 4) * (w * 0.38);
@@ -129,7 +127,6 @@
           }
         }
 
-        // Draw curve in Manim Blue with subtle glow
         if (points.length > 1) {
           ctx.strokeStyle = '#58C4DD';
           ctx.lineWidth = 1.75;
@@ -140,7 +137,6 @@
           }
           ctx.stroke();
 
-          // Draw leading Manim Gold dot while tracing
           if (t <= maxT) {
             const head = points[points.length - 1];
             ctx.fillStyle = '#F4D345';
