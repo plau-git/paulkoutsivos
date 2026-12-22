@@ -3,23 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My First Blog Post</title>
+  <title>$Test$ — Paul Koutsivos</title>
   <link rel="stylesheet" href="/style.css">
+
+  <!-- Fonts: STIX Two Text & JetBrains Mono -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- KaTeX for LaTeX Math -->
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <script defer src="https://jsdelivr.net"></script>
+  <script defer src="https://jsdelivr.net"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      macros: {
+        '\\R': '\\mathbb{R}',
+        '\\N': '\\mathbb{N}',
+        '\\Z': '\\mathbb{Z}',
+        '\\Q': '\\mathbb{Q}',
+        '\\C': '\\mathbb{C}',
+        '\\E': '\\mathbb{E}',
+        '\\P': '\\mathbb{P}',
+        '\\eps': '\\varepsilon',
+        '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
+        '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
+        '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
+      }
+    });"></script>
+
+  <!-- Prism.js for Manim / Python Syntax Highlighting -->
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <script defer src="https://jsdelivr.net"></script>
+  <script defer src="https://jsdelivr.net"></script>
 </head>
 <body>
 
   <nav>
-    <a href="/#about">About</a>
-    <a href="/#blog">Blog</a>
-    <a href="/#portfolio">Portfolio</a>
-    <a href="/#contact">Contact</a>
+    <a href="/" class="nav-title">Paul Koutsivos</a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#blog">Blog</a>
+      <a href="/#portfolio">Portfolio</a>
+      <a href="/#contact">Contact</a>
+    </div>
   </nav>
 
   <article>
-    <h1>My First Blog Post</h1>
-    <p><small>Published December 2026</small></p>
-    <p>Write your full blog post or project breakdown here.</p>
-    <p><a href="/#blog">&larr; Back to Blog</a></p>
+    <div class="article-header">
+      <div class="article-date">$date$ &middot; $category$</div>
+      <h1>$title$</h1>
+    </div>
+
+    <!-- YOUR OBSIDIAN / OVERLEAF CONTENT SLOTS IN HERE -->
+    <h2>Geometric Intuition</h2>
+    <p>For any two vectors $u, v \in \mathbb{R}^n$, the Cauchy–Schwarz inequality states that:</p>
+    <p>$$|\langle u, v \rangle| \le \|u\| \|v\|$$</p>
+    <p>Equality holds if and only if $u$ and $v$ are linearly dependent.</p>
+    <pre><code class="language-python">import numpy as np
+
+u = np.array([1, 2, 3])
+v = np.array([4, 5, 6])
+print(abs(np.dot(u, v)) &lt;= np.linalg.norm(u) * np.linalg.norm(v))</code></pre>
+
+
+
+<!-- IN THE CASE YOU WANT TO EMBED VIDEOS -->
+
+ <!--
+
+<video autoplay loop muted playsinline>
+  <source src="/assets/fourier-epicycles.mp4" type="video/mp4">
+</video>
+
+ -->
+
+    <p style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+      <a href="/#blog">&larr; Back to index</a>
+    </p>
   </article>
 
 </body>

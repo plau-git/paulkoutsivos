@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>$title$ — Paul Koutsivos</title>
+  <link rel="stylesheet" href="/style.css">
+
+  <!-- Fonts: STIX Two Text & JetBrains Mono -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+
+  <!-- KaTeX for LaTeX Math -->
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <script defer src="https://jsdelivr.net"></script>
+  <script defer src="https://jsdelivr.net"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      macros: {
+        '\\R': '\\mathbb{R}',
+        '\\N': '\\mathbb{N}',
+        '\\Z': '\\mathbb{Z}',
+        '\\Q': '\\mathbb{Q}',
+        '\\C': '\\mathbb{C}',
+        '\\E': '\\mathbb{E}',
+        '\\P': '\\mathbb{P}',
+        '\\eps': '\\varepsilon',
+        '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
+        '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
+        '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
+      }
+    });"></script>
+
+  <!-- Prism.js for Manim / Python Syntax Highlighting -->
+  <link rel="stylesheet" href="https://jsdelivr.net">
+  <script defer src="https://jsdelivr.net"></script>
+  <script defer src="https://jsdelivr.net"></script>
+</head>
+<body>
+
+  <nav>
+    <a href="/" class="nav-title">Paul Koutsivos</a>
+    <div class="nav-links">
+      <a href="/#about">About</a>
+      <a href="/#blog">Blog</a>
+      <a href="/#portfolio">Portfolio</a>
+      <a href="/#contact">Contact</a>
+    </div>
+  </nav>
+
+  <article>
+    <div class="article-header">
+      <div class="article-date">$date$ &middot; $category$</div>
+      <h1>$title$</h1>
+    </div>
+
+    <!-- YOUR OBSIDIAN / OVERLEAF CONTENT SLOTS IN HERE -->
+    $body$
+
+
+
+<!-- IN THE CASE YOU WANT TO EMBED VIDEOS -->
+
+ <!--
+
+<video autoplay loop muted playsinline>
+  <source src="/assets/fourier-epicycles.mp4" type="video/mp4">
+</video>
+
+ -->
+
+    <p style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
+      <a href="/#blog">&larr; Back to index</a>
+    </p>
+  </article>
+
+</body>
+</html>
