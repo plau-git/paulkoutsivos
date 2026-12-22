@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name — Mathematics & Notes</title>
+  <title>Paul Koutsivos — Mathematics & Notes</title>
   <link rel="stylesheet" href="style.css">
   <!-- Full KaTeX CDN links -->
   <link rel="stylesheet" href="https://jsdelivr.net">
@@ -15,7 +15,7 @@
 
   <!-- Top Navigation -->
   <nav>
-    <a href="#" class="nav-title">Your Name</a>
+    <a href="#" class="nav-title">Paul Koutsivos</a>
     <div class="nav-links">
       <a href="#about">About</a>
       <a href="#blog">Blog</a>
@@ -28,28 +28,29 @@
   <div class="hero-canvas-container" title="Click to redraw curve">
     <canvas id="manim-hero"></canvas>
     <div class="hero-overlay">
-      <h1>Your Name</h1>
+      <h1>Paul Koutsivos</h1>
       <div class="hero-subtitle">Mathematics &middot; Visualisations &middot; Notes</div>
     </div>
   </div>
 
   <!-- About Section -->
   <section id="about">
-    <h2><span class="section-num">&sect;1</span>About</h2>
+    <h2><span class="section-num">1</span>About</h2>
     <p>
       Hi! I'm a mathematics student interested in analysis, probability, and mathematical visualisation. 
       This site is a home for expository notes, Manim animations, and computational projects.
     </p>
     <div class="links">
-      <a href="https://github.com" target="_blank">GitHub &nearr;</a>
-      <a href="https://linkedin.com" target="_blank">LinkedIn &nearr;</a>
+      <a href="https://github.com/plau-git" target="_blank">GitHub &nearr;</a>
+      <a href="https://www.linkedin.com/in/paul-koutsivos-9577243a3/" target="_blank">LinkedIn &nearr;</a>
+      <a href="https://www.youtube.com/@Plau-qr9wm" target="_blank">Youtube $nearr;</a>
       <a href="cv.pdf" target="_blank">CV / Resume &nearr;</a>
     </div>
   </section>
 
   <!-- Blog Section -->
   <section id="blog">
-    <h2><span class="section-num">&sect;2</span>Blog</h2>
+    <h2><span class="section-num">2</span>Blog</h2>
     <div class="grid">
       <a href="blog/yyy-zzz/" class="card">
         <div class="card-meta">
@@ -64,7 +65,7 @@
 
   <!-- Portfolio Section -->
   <section id="portfolio">
-    <h2><span class="section-num">&sect;3</span>Portfolio</h2>
+    <h2><span class="section-num">3</span>Portfolio</h2>
     <div class="grid">
       <a href="portfolio/project-one/" class="card portfolio-card">
         <div class="card-meta">
@@ -79,14 +80,14 @@
 
   <!-- Contact Section -->
   <section id="contact">
-    <h2><span class="section-num">&sect;4</span>Contact</h2>
+    <h2><span class="section-num">4</span>Contact</h2>
     <p>
       Have a question about a post or want to chat about math? Send an email to 
       <a href="mailto:you@example.com">you@example.com</a>.
     </p>
   </section>
 
-  <!-- Lightweight Manim Curve Drawing Script -->
+<!-- Lightweight Manim Curve Drawing Script: Right Half of sin(1/x) -->
   <script>
     const canvas = document.getElementById('manim-hero');
     const ctx = canvas.getContext('2d');
@@ -102,31 +103,46 @@
 
       const w = rect.width;
       const h = rect.height;
-      const a = Math.floor(Math.random() * 3) + 2;
-      const b = a + 1;
-      let t = 0;
-      const maxT = Math.PI * 2;
+
+      // Place the y-axis on the left (10% padding) so the right half fills the canvas
+      const originX = w * 0.1;
+      const originY = h / 2;
+      const plotWidth = w * 0.85;
+      const amplitude = h * 0.36;
+
+      // Parameterize by u = 1/x so oscillations stay smooth near x = 0
+      const xMax = 1.2;
+      const xMin = 0.015; // Cutoff near 0 to prevent infinite vertical overdraw
+      let u = 1 / xMax;
+      const maxU = 1 / xMin;
       const points = [];
 
       function draw() {
         ctx.clearRect(0, 0, w, h);
 
+        // Subtle axes
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
-        ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+        ctx.moveTo(0, originY); ctx.lineTo(w, originY);
+        ctx.moveTo(originX, 0); ctx.lineTo(originX, h);
         ctx.stroke();
 
-        if (t <= maxT) {
-          for (let i = 0; i < 4; i++) {
-            const x = w / 2 + Math.sin(a * t + Math.PI / 4) * (w * 0.38);
-            const y = h / 2 + Math.sin(b * t) * (h * 0.36);
-            points.push({ x, y });
-            t += 0.015;
+        // Advance u linearly -> moves x = 1/u smoothly from right to left
+        if (u <= maxU) {
+          for (let i = 0; i < 6; i++) {
+            const xVal = 1 / u;
+            const yVal = Math.sin(u);
+
+            const px = originX + (xVal / xMax) * plotWidth;
+            const py = originY - yVal * amplitude; // Invert y for canvas coordinates
+
+            points.push({ x: px, y: py });
+            u += 0.28;
           }
         }
 
+        // Draw the curve
         if (points.length > 1) {
           ctx.strokeStyle = '#58C4DD';
           ctx.lineWidth = 1.75;
@@ -137,7 +153,8 @@
           }
           ctx.stroke();
 
-          if (t <= maxT) {
+          // Leading yellow dot
+          if (u <= maxU) {
             const head = points[points.length - 1];
             ctx.fillStyle = '#F4D345';
             ctx.beginPath();
@@ -146,7 +163,7 @@
           }
         }
 
-        if (t <= maxT) {
+        if (u <= maxU) {
           animId = requestAnimationFrame(draw);
         }
       }
@@ -160,3 +177,4 @@
 
 </body>
 </html>
+
