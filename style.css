@@ -179,6 +179,19 @@ h2 span.section-num {
   border-left-color: var(--manim-teal);
 }
 
+.card.notes-card {
+  border-left-color: var(--manim-gold);
+}
+
+.notes-card .card-meta {
+  color: var(--manim-gold);
+}
+
+.card.notes-card:hover {
+  border-color: var(--manim-teal);
+  border-left-color: var(--manim-teal);
+}
+
 .card:hover {
   transform: translateY(-2px);
   border-color: var(--manim-gold);
