@@ -104,20 +104,26 @@
       const w = rect.width;
       const h = rect.height;
 
-      // Place the y-axis on the left (10% padding) so the right half fills the canvas
       const originX = w * 0.1;
       const originY = h / 2;
       const plotWidth = w * 0.85;
       const amplitude = h * 0.36;
 
-      // Parameterize by u = 1/x so oscillations stay smooth near x = 0
       const xMax = 1.2;
-      const xMin = 0.015; // Cutoff near 0 to prevent infinite vertical overdraw
-      let u = 1 / xMax;
+      const xMin = 0.015;
+      const minU = 1 / xMax;
       const maxU = 1 / xMin;
+
+      let u = minU;
+      let progress = 0; // Normalized time from 0 to 1
+      const duration = 9000; // Total animation duration in ms (9 seconds)
+      let lastTime = performance.now();
       const points = [];
 
-      function draw() {
+      function draw(now) {
+        const dt = now - lastTime;
+        lastTime = now;
+
         ctx.clearRect(0, 0, w, h);
 
         // Subtle axes
@@ -128,17 +134,23 @@
         ctx.moveTo(originX, 0); ctx.lineTo(originX, h);
         ctx.stroke();
 
-        // Advance u linearly -> moves x = 1/u smoothly from right to left
-        if (u <= maxU) {
-          for (let i = 0; i < 6; i++) {
+        // Advance normalized progress and apply ease-out so it slows down near x = 0
+        if (progress < 1) {
+          progress = Math.min(1, progress + dt / duration);
+          // Ease-out quintic curve: starts steady, decelerates strongly at the end
+          const eased = 1 - Math.pow(1 - progress, 4);
+          const targetU = minU + eased * (maxU - minU);
+
+          // Sample densely along u so curves stay smooth even when moving fast
+          const step = 0.08;
+          while (u < targetU) {
+            u = Math.min(targetU, u + step);
             const xVal = 1 / u;
             const yVal = Math.sin(u);
 
             const px = originX + (xVal / xMax) * plotWidth;
-            const py = originY - yVal * amplitude; // Invert y for canvas coordinates
-
+            const py = originY - yVal * amplitude;
             points.push({ x: px, y: py });
-            u += 0.28;
           }
         }
 
@@ -154,7 +166,7 @@
           ctx.stroke();
 
           // Leading yellow dot
-          if (u <= maxU) {
+          if (progress < 1) {
             const head = points[points.length - 1];
             ctx.fillStyle = '#F4D345';
             ctx.beginPath();
@@ -163,11 +175,21 @@
           }
         }
 
-        if (u <= maxU) {
+        // LaTeX-style label in the bottom right corner
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        ctx.font = 'italic 16px "CMU Serif", "Computer Modern", "Latin Modern Math", "Times New Roman", serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('f(x) = sin(1/x),  x > 0', w - 24, h - 20);
+        ctx.restore();
+
+        if (progress < 1) {
           animId = requestAnimationFrame(draw);
         }
       }
-      draw();
+
+      animId = requestAnimationFrame(draw);
     }
 
     window.addEventListener('resize', startAnimation);
