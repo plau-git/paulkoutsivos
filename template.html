@@ -3,78 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>$title$ — Paul Koutsivos</title>
-  <link rel="stylesheet" href="/style.css">
 
-  <!-- Fonts: STIX Two Text & JetBrains Mono -->
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
 
-  <!-- KaTeX for LaTeX Math -->
-  <link rel="stylesheet" href="https://jsdelivr.net">
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="https://jsdelivr.net"
-    onload="renderMathInElement(document.body, {
-      delimiters: [
-        {left: '$$', right: '$$', display: true},
-        {left: '$', right: '$', display: false}
-      ],
-      macros: {
-        '\\R': '\\mathbb{R}',
-        '\\N': '\\mathbb{N}',
-        '\\Z': '\\mathbb{Z}',
-        '\\Q': '\\mathbb{Q}',
-        '\\C': '\\mathbb{C}',
-        '\\E': '\\mathbb{E}',
-        '\\P': '\\mathbb{P}',
-        '\\eps': '\\varepsilon',
-        '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
-        '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
-        '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
-      }
-    });"></script>
 
-  <!-- Prism.js for Manim / Python Syntax Highlighting -->
-  <link rel="stylesheet" href="https://jsdelivr.net">
-  <script defer src="https://jsdelivr.net"></script>
-  <script defer src="https://jsdelivr.net"></script>
+  <!-- WEB TITLE -->
+  <title>Post Title — Paul Koutsivos</title>
+  <link rel="stylesheet" href="../../style.css">
+
+  <!-- Fonts, KaTeX & Prism Loader -->
+  <script>
+    (function () {
+      // 1. Google Fonts (STIX Two Text & JetBrains Mono)
+      const fontLink = document.createElement('link');
+      fontLink.rel = 'stylesheet';
+      fontLink.href = 'https://' + 'https://googleapis.com';
+      document.head.appendChild(fontLink);
+
+      // 2. KaTeX CSS & JS
+      const katexBase = 'https://' + 'cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+      const katexCss = document.createElement('link');
+      katexCss.rel = 'stylesheet';
+      katexCss.href = katexBase + 'katex.min.css';
+      document.head.appendChild(katexCss);
+
+      const katexScript = document.createElement('script');
+      katexScript.src = katexBase + 'katex.min.js';
+      katexScript.onload = function () {
+        const autoRender = document.createElement('script');
+        autoRender.src = katexBase + 'contrib/auto-render.min.js';
+        autoRender.onload = function () {
+          renderMathInElement(document.body, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            macros: {
+              '\\R': '\\mathbb{R}',
+              '\\N': '\\mathbb{N}',
+              '\\Z': '\\mathbb{Z}',
+              '\\Q': '\\mathbb{Q}',
+              '\\C': '\\mathbb{C}',
+              '\\E': '\\mathbb{E}',
+              '\\P': '\\mathbb{P}',
+              '\\eps': '\\varepsilon',
+              '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
+              '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
+              '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
+            }
+          });
+        };
+        document.head.appendChild(autoRender);
+      };
+      document.head.appendChild(katexScript);
+
+      // 3. Prism.js for Python / Manim Syntax Highlighting
+      const prismBase = 'https://' + 'cdn.jsdelivr.net/npm/prismjs@1.29.0/';
+      const prismCss = document.createElement('link');
+      prismCss.rel = 'stylesheet';
+      prismCss.href = prismBase + 'themes/prism-tomorrow.min.css';
+      document.head.appendChild(prismCss);
+
+      const prismScript = document.createElement('script');
+      prismScript.src = prismBase + 'prism.min.js';
+      prismScript.onload = function () {
+        const prismPy = document.createElement('script');
+        prismPy.src = prismBase + 'components/prism-python.min.js';
+        document.head.appendChild(prismPy);
+      };
+      document.head.appendChild(prismScript);
+    })();
+  </script>
 </head>
 <body>
 
+  <!-- Top Navigation (Matches your main index.html) -->
   <nav>
-    <a href="/" class="nav-title">Paul Koutsivos</a>
+    <a href="../../" class="nav-title">Paul Koutsivos</a>
     <div class="nav-links">
-      <a href="/#about">About</a>
-      <a href="/#blog">Blog</a>
-      <a href="/#portfolio">Portfolio</a>
-      <a href="/#contact">Contact</a>
+      <a href="../../#about">About</a>
+      <a href="../../#blog">Blog</a>
+      <a href="../../#portfolio">Portfolio</a>
+      <a href="../../#notes">Notes</a>
+      <a href="../../#contact">Contact</a>
     </div>
   </nav>
 
+
+  <!-- ARTICLE DETAILS-->
   <article>
     <div class="article-header">
-      <div class="article-date">$date$ &middot; $category$</div>
-      <h1>$title$</h1>
+      <div class="article-date">DEC 2026 &middot; ANALYSIS</div>
+      <h1>Your Post or Project Title</h1>
     </div>
 
-    <!-- YOUR OBSIDIAN / OVERLEAF CONTENT SLOTS IN HERE -->
-    $body$
+    <!-- ▼ PASTE YOUR CONVERTED OBSIDIAN HTML BELOW ▼ -->
 
+    <p>Write or paste your content here.</p>
 
+    <!-- Optional Manim Video Embed:
+    <video autoplay loop muted playsinline style="width: 100%; border: 1px solid var(--border-color); margin: 1.5rem 0;">
+      <source src="../../assets/your-animation.mp4" type="video/mp4">
+    </video>
+    -->
 
-<!-- IN THE CASE YOU WANT TO EMBED VIDEOS -->
-
- <!--
-
-<video autoplay loop muted playsinline>
-  <source src="/assets/fourier-epicycles.mp4" type="video/mp4">
-</video>
-
- -->
+    <!-- ▲ END OF PASTED CONTENT ▲ -->
 
     <p style="margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color);">
-      <a href="/#blog">&larr; Back to index</a>
+      <a href="../../#blog">&larr; Back to index</a>
     </p>
   </article>
 
