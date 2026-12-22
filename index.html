@@ -31,6 +31,9 @@
       <h1>Paul Koutsivos</h1>
       <div class="hero-subtitle">Mathematics &middot; Visualisations &middot; Notes</div>
     </div>
+    <div style="position: absolute; bottom: 20px; right: 24px; color: rgba(255, 255, 255, 0.65); font-size: 1rem; pointer-events: none;">
+      $f(x) = \sin\left(\frac{1}{x}\right), \quad x > 0$
+    </div>
   </div>
 
   <!-- About Section -->
@@ -111,14 +114,16 @@
 
       const xMax = 1.2;
       const xMin = 0.015;
-      const minU = 1 / xMax;
-      const maxU = 1 / xMin;
+      let currentX = xMax;
 
-      let u = minU;
-      let progress = 0; // Normalized time from 0 to 1
-      const duration = 9000; // Total animation duration in ms (9 seconds)
+      let progress = 0;
+      const duration = 11000;
       let lastTime = performance.now();
       const points = [];
+
+      function easeInOutSine(t) {
+        return -(Math.cos(Math.PI * t) - 1) / 2;
+      }
 
       function draw(now) {
         const dt = now - lastTime;
@@ -126,7 +131,6 @@
 
         ctx.clearRect(0, 0, w, h);
 
-        // Subtle axes
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -134,17 +138,17 @@
         ctx.moveTo(originX, 0); ctx.lineTo(originX, h);
         ctx.stroke();
 
-        // Advance normalized progress and apply ease-out so it slows down near x = 0
         if (progress < 1) {
           progress = Math.min(1, progress + dt / duration);
-          // Ease-out quintic curve: starts steady, decelerates strongly at the end
-          const eased = 1 - Math.pow(1 - progress, 4);
-          const targetU = minU + eased * (maxU - minU);
+          const eased = easeInOutSine(progress);
+          const targetX = xMax - eased * (xMax - xMin);
 
-          // Sample densely along u so curves stay smooth even when moving fast
-          const step = 0.08;
+          let u = 1 / currentX;
+          const targetU = 1 / targetX;
+          const uStep = 0.06;
+
           while (u < targetU) {
-            u = Math.min(targetU, u + step);
+            u = Math.min(targetU, u + uStep);
             const xVal = 1 / u;
             const yVal = Math.sin(u);
 
@@ -152,9 +156,9 @@
             const py = originY - yVal * amplitude;
             points.push({ x: px, y: py });
           }
+          currentX = targetX;
         }
 
-        // Draw the curve
         if (points.length > 1) {
           ctx.strokeStyle = '#58C4DD';
           ctx.lineWidth = 1.75;
@@ -165,7 +169,6 @@
           }
           ctx.stroke();
 
-          // Leading yellow dot
           if (progress < 1) {
             const head = points[points.length - 1];
             ctx.fillStyle = '#F4D345';
@@ -174,15 +177,6 @@
             ctx.fill();
           }
         }
-
-        // LaTeX-style label in the bottom right corner
-        ctx.save();
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.font = 'italic 16px "CMU Serif", "Computer Modern", "Latin Modern Math", "Times New Roman", serif';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText('f(x) = sin(1/x),  x > 0', w - 24, h - 20);
-        ctx.restore();
 
         if (progress < 1) {
           animId = requestAnimationFrame(draw);
