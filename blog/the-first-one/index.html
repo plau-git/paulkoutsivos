@@ -14,42 +14,42 @@
   <script>
     (function () {
 
-      // 1. KaTeX CSS & JS
-      const katexBase = 'https://' + 'cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
-      const katexCss = document.createElement('link');
-      katexCss.rel = 'stylesheet';
-      katexCss.href = katexBase + 'katex.min.css';
-      document.head.appendChild(katexCss);
-
-      const katexScript = document.createElement('script');
-      katexScript.src = katexBase + 'katex.min.js';
-      katexScript.onload = function () {
-        const autoRender = document.createElement('script');
-        autoRender.src = katexBase + 'contrib/auto-render.min.js';
-        autoRender.onload = function () {
-          renderMathInElement(document.body, {
-            delimiters: [
-              { left: '$$', right: '$$', display: true },
-              { left: '$', right: '$', display: false }
-            ],
-            macros: {
-              '\\R': '\\mathbb{R}',
-              '\\N': '\\mathbb{N}',
-              '\\Z': '\\mathbb{Z}',
-              '\\Q': '\\mathbb{Q}',
-              '\\C': '\\mathbb{C}',
-              '\\E': '\\mathbb{E}',
-              '\\P': '\\mathbb{P}',
-              '\\eps': '\\varepsilon',
-              '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
-              '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
-              '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
-            }
-          });
-        };
-        document.head.appendChild(autoRender);
+      // 1. KaTeX CSS & JS (Loads Computer Modern math fonts)
+    const katexCss = document.createElement('link');
+    katexCss.rel = 'stylesheet';
+    katexCss.href = 'https://jsdelivr.net';
+    document.head.appendChild(katexCss);
+    
+    const katexScript = document.createElement('script');
+    katexScript.src = 'https://jsdelivr.net';
+    katexScript.onload = function () {
+      const autoRender = document.createElement('script');
+      autoRender.src = 'https://jsdelivr.net';
+      autoRender.onload = function () {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          macros: {
+            '\\R': '\\mathbb{R}',
+            '\\N': '\\mathbb{N}',
+            '\\Z': '\\mathbb{Z}',
+            '\\Q': '\\mathbb{Q}',
+            '\\C': '\\mathbb{C}',
+            '\\E': '\\mathbb{E}',
+            '\\P': '\\mathbb{P}',
+            '\\eps': '\\varepsilon',
+            '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
+            '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
+            '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
+          }
+        });
       };
-      document.head.appendChild(katexScript);
+      document.head.appendChild(autoRender);
+    };
+    document.head.appendChild(katexScript);
+
 
       // 2. Prism.js for Python / Manim Syntax Highlighting
       const prismBase = 'https://' + 'cdn.jsdelivr.net/npm/prismjs@1.29.0/';
