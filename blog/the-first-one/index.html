@@ -14,17 +14,19 @@
   <script>
     (function () {
 
-      // 1. KaTeX CSS & JS (Loads Computer Modern math fonts)
+       // 1. KaTeX CSS & JS (Loads Computer Modern math fonts)
+    const katexBase = 'https://' + 'cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+
     const katexCss = document.createElement('link');
     katexCss.rel = 'stylesheet';
-    katexCss.href = 'https://jsdelivr.net';
+    katexCss.href = katexBase + 'katex.min.css';
     document.head.appendChild(katexCss);
-    
+
     const katexScript = document.createElement('script');
-    katexScript.src = 'https://jsdelivr.net';
+    katexScript.src = katexBase + 'katex.min.js';
     katexScript.onload = function () {
       const autoRender = document.createElement('script');
-      autoRender.src = 'https://jsdelivr.net';
+      autoRender.src = katexBase + 'contrib/auto-render.min.js';
       autoRender.onload = function () {
         renderMathInElement(document.body, {
           delimiters: [
