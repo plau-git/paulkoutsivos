@@ -1,4 +1,5 @@
-@import url('https://googleapis.com');
+@import url('https://jsdelivr.net');
+@import url('https://jsdelivr.net');
 
 :root {
   --bg-color: #0a0c10;
@@ -11,6 +12,8 @@
   --manim-teal: #5CD0B3;
   --manim-gold: #F4D345;
   --manim-red: #FC6255;
+  --font-latex-serif: 'CMU Serif', 'STIX Two Text', Georgia, serif;
+  --font-latex-mono: 'CMU Typewriter Text', 'JetBrains Mono', monospace;
 }
 
 html {
@@ -18,8 +21,8 @@ html {
 }
 
 body {
-  font-family: 'STIX Two Text', Georgia, serif;
-  font-size: 1.12rem;
+  font-family: var(--font-latex-serif);
+  font-size: 1.18rem;
   line-height: 1.7;
   max-width: 780px;
   margin: 0 auto;
@@ -56,8 +59,8 @@ nav {
 .nav-links {
   display: flex;
   gap: 1.5rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.85rem;
+  font-family: var(--font-latex-mono);
+  font-size: 0.92rem;
 }
 
 a {
@@ -108,8 +111,8 @@ a:hover {
 }
 
 .hero-subtitle {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
+  font-family: var(--font-latex-mono);
+  font-size: 0.9rem;
   color: var(--manim-teal);
   margin-top: 0.35rem;
 }
@@ -130,8 +133,8 @@ h2 {
 }
 
 h2 span.section-num {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.95rem;
+  font-family: var(--font-latex-mono);
+  font-size: 1.05rem;
   color: var(--manim-blue);
   margin-right: 0.5rem;
 }
@@ -142,8 +145,8 @@ h2 span.section-num {
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.25rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.82rem;
+  font-family: var(--font-latex-mono);
+  font-size: 0.88rem;
 }
 
 .links a {
@@ -201,8 +204,8 @@ h2 span.section-num {
 }
 
 .card-meta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.75rem;
+  font-family: var(--font-latex-mono);
+  font-size: 0.82rem;
   color: var(--manim-blue);
   margin-bottom: 0.4rem;
   display: flex;
