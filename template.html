@@ -13,13 +13,7 @@
   <!-- Fonts, KaTeX & Prism Loader -->
   <script>
     (function () {
-      // 1. Google Fonts (STIX Two Text & JetBrains Mono)
-      const fontLink = document.createElement('link');
-      fontLink.rel = 'stylesheet';
-      fontLink.href = 'https://' + 'https://googleapis.com';
-      document.head.appendChild(fontLink);
-
-      // 2. KaTeX CSS & JS
+      // 1. KaTeX CSS & JS
       const katexBase = 'https://' + 'cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
       const katexCss = document.createElement('link');
       katexCss.rel = 'stylesheet';
@@ -56,7 +50,7 @@
       };
       document.head.appendChild(katexScript);
 
-      // 3. Prism.js for Python / Manim Syntax Highlighting
+      // 2. Prism.js for Python / Manim Syntax Highlighting
       const prismBase = 'https://' + 'cdn.jsdelivr.net/npm/prismjs@1.29.0/';
       const prismCss = document.createElement('link');
       prismCss.rel = 'stylesheet';
