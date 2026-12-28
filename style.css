@@ -230,3 +230,21 @@ h2 span.section-num {
   color: var(--text-muted);
   line-height: 1.5;
 }
+
+.katex {
+  font-size: 1.05em;
+}
+
+.katex .text {
+  font-family: var(--font-latex-serif);
+}
+
+.katex .texttt {
+  font-family: var(--font-latex-mono);
+}
+
+code[class*="language-"],
+pre[class*="language-"] {
+  font-family: var(--font-latex-mono) !important;
+  font-size: 0.95rem;
+}
