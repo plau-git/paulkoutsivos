@@ -231,18 +231,16 @@ h2 span.section-num {
   line-height: 1.5;
 }
 
-.katex {
-  font-size: 1.05em;
+/* Match MathJax size and \text{} to your CMU Serif body font */
+mjx-container {
+  font-size: 102% !important;
 }
 
-.katex .text {
-  font-family: var(--font-latex-serif);
+mjx-mtext {
+  font-family: var(--font-latex-serif) !important;
 }
 
-.katex .texttt {
-  font-family: var(--font-latex-mono);
-}
-
+/* Override Prism.js code blocks to use CMU Typewriter Text */
 code[class*="language-"],
 pre[class*="language-"] {
   font-family: var(--font-latex-mono) !important;
