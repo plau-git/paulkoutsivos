@@ -1,5 +1,6 @@
 @import url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/cmu-serif.min.css');
-@import url('https://jsdelivr.net');
+@import url('https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/cmu-typewriter-text.min.css');
+
 
 :root {
   --bg-color: #0a0c10;
