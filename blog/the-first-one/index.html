@@ -14,62 +14,55 @@
   <script>
     (function () {
 
-       // 1. KaTeX CSS & JS (Loads Computer Modern math fonts)
-    const katexBase = 'https://' + 'cdn.jsdelivr.net/npm/katex@0.16.11/dist/';
+    <!-- MathJax 3 (Authentic Computer Modern) & Prism.js Loader -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$']],
+      displayMath: [['$$', '$$']],
+      tags: 'ams', // Enables automatic equation numbering and \label / \eqref
+      macros: {
+        R: '\\mathbb{R}',
+        N: '\\mathbb{N}',
+        Z: '\\mathbb{Z}',
+        Q: '\\mathbb{Q}',
+        C: '\\mathbb{C}',
+        E: '\\mathbb{E}',
+        P: '\\mathbb{P}',
+        eps: '\\varepsilon',
+        norm: ['\\left\\lVert #1 \\right\\rVert', 1],
+        abs: ['\\left\\lvert #1 \\right\\rvert', 1],
+        ip: ['\\left\\langle #1, #2 \\right\\rangle', 2]
+      }
+    }
+  };
 
-    const katexCss = document.createElement('link');
-    katexCss.rel = 'stylesheet';
-    katexCss.href = katexBase + 'katex.min.css';
-    document.head.appendChild(katexCss);
+  (function () {
+    // 1. Load MathJax 3
+    const mjScript = document.createElement('script');
+    mjScript.id = 'MathJax-script';
+    mjScript.async = true;
+    mjScript.src = 'https://' + 'cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js';
+    document.head.appendChild(mjScript);
 
-    const katexScript = document.createElement('script');
-    katexScript.src = katexBase + 'katex.min.js';
-    katexScript.onload = function () {
-      const autoRender = document.createElement('script');
-      autoRender.src = katexBase + 'contrib/auto-render.min.js';
-      autoRender.onload = function () {
-        renderMathInElement(document.body, {
-          delimiters: [
-            { left: '$$', right: '$$', display: true },
-            { left: '$', right: '$', display: false }
-          ],
-          macros: {
-            '\\R': '\\mathbb{R}',
-            '\\N': '\\mathbb{N}',
-            '\\Z': '\\mathbb{Z}',
-            '\\Q': '\\mathbb{Q}',
-            '\\C': '\\mathbb{C}',
-            '\\E': '\\mathbb{E}',
-            '\\P': '\\mathbb{P}',
-            '\\eps': '\\varepsilon',
-            '\\norm': ['\\left\\lVert #1 \\right\\rVert', 1],
-            '\\abs': ['\\left\\lvert #1 \\right\\rvert', 1],
-            '\\ip': ['\\left\\langle #1, #2 \\right\\rangle', 2]
-          }
-        });
-      };
-      document.head.appendChild(autoRender);
+    // 2. Load Prism.js for Python / Manim Syntax Highlighting
+    const prismBase = 'https://' + 'cdn.jsdelivr.net/npm/prismjs@1.29.0/';
+
+    const prismCss = document.createElement('link');
+    prismCss.rel = 'stylesheet';
+    prismCss.href = prismBase + 'themes/prism-tomorrow.min.css';
+    document.head.appendChild(prismCss);
+
+    const prismScript = document.createElement('script');
+    prismScript.src = prismBase + 'prism.min.js';
+    prismScript.onload = function () {
+      const prismPy = document.createElement('script');
+      prismPy.src = prismBase + 'components/prism-python.min.js';
+      document.head.appendChild(prismPy);
     };
-    document.head.appendChild(katexScript);
-
-
-      // 2. Prism.js for Python / Manim Syntax Highlighting
-      const prismBase = 'https://' + 'cdn.jsdelivr.net/npm/prismjs@1.29.0/';
-      const prismCss = document.createElement('link');
-      prismCss.rel = 'stylesheet';
-      prismCss.href = prismBase + 'themes/prism-tomorrow.min.css';
-      document.head.appendChild(prismCss);
-
-      const prismScript = document.createElement('script');
-      prismScript.src = prismBase + 'prism.min.js';
-      prismScript.onload = function () {
-        const prismPy = document.createElement('script');
-        prismPy.src = prismBase + 'components/prism-python.min.js';
-        document.head.appendChild(prismPy);
-      };
-      document.head.appendChild(prismScript);
-    })();
-  </script>
+    document.head.appendChild(prismScript);
+  })();
+</script>
 </head>
 <body>
 
