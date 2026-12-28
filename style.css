@@ -13,8 +13,8 @@
   --manim-teal: #5CD0B3;
   --manim-gold: #F4D345;
   --manim-red: #FC6255;
-  --font-latex-serif: 'CMU Serif', 'STIX Two Text', Georgia, serif;
-  --font-latex-mono: 'CMU Typewriter Text', 'JetBrains Mono', monospace;
+  --font-latex-serif: 'CMU Serif', serif;
+  --font-latex-mono: 'CMU Typewriter Text', monospace;
 }
 
 html {
